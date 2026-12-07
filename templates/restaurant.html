@@ -142,6 +142,12 @@
             transparent;
     }
 
+    video {
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
+    }
+
 
     /* =====================================================
        PAGE
@@ -922,6 +928,9 @@
         border: 1px solid #d4d6da;
         border-radius: 18px;
         box-shadow: var(--shadow-soft);
+        -webkit-user-select: none;
+        user-select: none;
+        -webkit-touch-callout: none;
     }
 
     .restaurant-reel-video {
@@ -2958,6 +2967,9 @@
                             class="restaurant-reel-video"
                             data-restaurant-reel-video
                             controls
+                            controlsList="nodownload noplaybackrate"
+                            disablePictureInPicture
+                            oncontextmenu="return false;"
                             playsinline
                             preload="metadata"
                             {% if advert.reel.thumbnail_url %}
@@ -3543,6 +3555,9 @@
                                             muted
                                             loop
                                             preload="metadata"
+                                            controlsList="nodownload noplaybackrate"
+                                            disablePictureInPicture
+                                            oncontextmenu="return false;"
                                             {% if featured_primary.thumbnail_url %}
                                                 poster="{{ featured_primary.thumbnail_url }}"
                                             {% endif %}
@@ -3739,6 +3754,9 @@
                                                 muted
                                                 loop
                                                 preload="metadata"
+                                                controlsList="nodownload noplaybackrate"
+                                                disablePictureInPicture
+                                                oncontextmenu="return false;"
                                                 {% if primary_media.thumbnail_url %}
                                                     poster="{{ primary_media.thumbnail_url }}"
                                                 {% endif %}
@@ -5736,6 +5754,24 @@
 
             element.playsInline =
                 true;
+
+
+            element.disablePictureInPicture =
+                true;
+
+
+            element.setAttribute(
+                "controlsList",
+                "nodownload noplaybackrate"
+            );
+
+
+            element.addEventListener(
+                "contextmenu",
+                (event) => {
+                    event.preventDefault();
+                }
+            );
 
 
             element.src =
